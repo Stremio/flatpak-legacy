@@ -1,0 +1,32 @@
+name: Release
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get -y update
+          sudo apt-get -y install flatpak-builder
+
+      - name: Setup Flatpak
+        run: |
+          sudo flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+          sudo flatpak install -y org.kde.Sdk//5.15-24.08 \
+            org.kde.Platform//5.15-24.08 \
+            io.qt.qtwebengine.BaseApp//5.15-24.08
+
+      - name: Build flatpak package
+        run: ./build.sh
+
+      - name: Upload flatpak package to release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ./*.flatpak
