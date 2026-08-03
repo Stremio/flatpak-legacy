@@ -1,6 +1,6 @@
 # Stremio Flatpak Legacy
 
-This is a repository containing legacy Stremio flatpak build
+This is a repository containing legacy Stremio flatpak build based on [Stremio Shell](https://github.com/Stremio/stremio-shell.git)
 
 ## Development
 
