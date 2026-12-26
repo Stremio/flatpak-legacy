@@ -72,8 +72,8 @@
         },
         {
           "type": "file",
-          "url": "https://dl.strem.io/server/v4.20.8/desktop/server.js",
-          "sha256": "7113200f5775c958fd141bc502a808ab00ebfbb53799a13c3ab0aca84c5fb476"
+          "url": "https://dl.strem.io/server/v4.25.2/desktop/server.js",
+          "sha256": "325d8c9c570394f233e34863ace6ef85c52cbe077cda4e762141e6c8b7325bdc"
         },
         {
           "type": "file",
